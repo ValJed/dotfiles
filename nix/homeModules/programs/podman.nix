@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   home.packages = [
     pkgs.podman-compose
+    pkgs.crun
   ];
 
   services.podman = {
