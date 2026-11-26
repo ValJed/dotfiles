@@ -50,12 +50,17 @@
 
   programs.zsh = {
     initContent = ''
+      if [ ! -w "$XDG_RUNTIME_DIR" ]; then
+        export XDG_RUNTIME_DIR="$HOME/.local/run"
+        mkdir -p "$XDG_RUNTIME_DIR"
+      fi
+
       if [ -f $HOME/.nix-profile/etc/profile.d/nix-daemon.sh ]; then
         . $HOME/.nix-profile/etc/profile.d/nix-daemon.sh
       fi
 
       zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-      zstyle ':completion:*' list-colors '$\{s.:. LS_COLORS\}'
+      zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
       zstyle ':completion:*' menu no
       zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
       zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
@@ -95,8 +100,6 @@
       export PATH=$HOME/.cargo/bin:$PATH
       export PATH=$HOME/.npm-global/bin:$PATH
       export PATH=$HOME/.pnpm-global:$PATH
-      export PATH=$HOME/.pnpm-global:$PATH
-      export PATH="$HOME/.local/share/fnm:$PATH"
 
       export NODE_OPTIONS="--max-old-space-size=4096"
 
@@ -107,7 +110,7 @@
       export FZF_TMUX=1
       export FZF_TMUX_OPTS='-p80%,60%'
 
-      source ~/env
+      [ -f ~/env ] && source ~/env
     '';
   };
 
