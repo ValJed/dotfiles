@@ -34,6 +34,7 @@
     protonup-ng
     blender
     lmms
+    chirp
   ];
 
   services.xserver.videoDrivers = ["nvidia"];
