@@ -86,7 +86,7 @@
         "eval \"\$(starship init zsh)\""
       )
 
-      eval "$(zoxide init --cmd cd zsh)"
+      eval "$(${pkgs.zoxide}/bin/zoxide init --cmd cd zsh)"
 
       alias -s json=jless
       alias -s js=nvim
