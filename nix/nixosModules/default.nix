@@ -117,6 +117,7 @@ in {
     unzip
     # git
     signal-desktop
+    whatsapp-electron
     thunar
     file
     lsof
