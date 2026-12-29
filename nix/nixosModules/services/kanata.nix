@@ -92,10 +92,11 @@
               _            _          _       bldn       blup    _      _        _        _      _      _       _    _   _
               _            prtsc      _       mute       pp      _      home     pgdn     pgup   end    C-S-v   _    _   ret
               esc          S-prtsc    C-b     voldwn     volu    _      left     down     up     rght   _       _    _
-              @media       C-S-prtsc  _       next prev  next    _      C-S-tab  C-tab    _      _      _
+              @media       C-S-prtsc  _       next prev  next    _      C-S-tab  C-tab    _      _      del
               _            lmet       lalt    @spc_mod           ralt   rmet            rctl
             )
 
+                  
             (deflayer game
               grv     1    2    3    4    5    6    7    8    9    0    -    =    bspc
               tab     q    w    e    r    t    y    u    i    o    p    [    ]    ret
@@ -111,4 +112,3 @@
 }
 # Better tmux key, another layout for arrows and page up / down using space + another key
 # Remove too much shortcut for print replace with useful stuff
-

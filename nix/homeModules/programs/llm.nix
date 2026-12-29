@@ -6,7 +6,6 @@
 
   programs.pi-coding-agent = {
     enable = true;
-    # keybindings = { };
   };
 
   programs.claude-code = {
